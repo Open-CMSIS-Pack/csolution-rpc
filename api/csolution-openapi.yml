@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: csolution rpc
-  version: 0.0.13
+  version: 0.0.14
   description: Specification of remote procedure call methods for CMSIS csolution integration
   license:
     name: Apache 2.0
@@ -433,6 +433,18 @@ components:
           description: Memory access permissions
       required:
         - core
+    NpuFeature:
+      type: object
+      description: Neural processing unit reported by the device pack
+      properties:
+        n:
+          type: string
+          description: NPU accelerator type
+        m:
+          type: string
+          description: Optional NPU configuration, such as 128MACs
+      required:
+        - n
     Device:
       allOf:
         - $ref: '#/components/schemas/PackElement'
@@ -447,6 +459,11 @@ components:
               type: string
               enum: [ADIv5, ADIv6]
               description: Arm Debug Interface version derived from the device's effective access port properties
+            npu:
+              type: array
+              description: NPUs from the device's effective feature properties
+              items:
+                $ref: '#/components/schemas/NpuFeature'
             processors:
               type: array
               items:
